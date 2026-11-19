@@ -1,26 +1,325 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Design Tokens
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fafaf7;
+  --bg-alt: #f2f0ea;
+  --ink: #0f1b2d;
+  --ink-soft: #5a6473;
+  --orange: #ff6b1a;
+  --orange-dark: #e5570a;
+  --blue: #0a5cff;
+  --line: rgba(15, 27, 45, 0.08);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================================
+   Base
+   ============================================================ */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html[lang="ar"] body {
+  font-family: var(--font-plex-arabic), system-ui, sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* ============================================================
+   Typewriter cursor — نقطة برتقالية ناعمة
+   ============================================================ */
+@keyframes tw-blink {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tw-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline-start: 0.12em;
+  border-radius: 9999px;
+  background: var(--orange);
+  box-shadow: 0 0 10px rgba(255, 107, 26, 0.4);
+  vertical-align: middle;
+  transform: translateY(-0.05em);
+  animation: tw-blink 1s ease-in-out infinite;
+}
+
+/* ============================================================
+   Entrance animations
+   ============================================================ */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.75s var(--ease-out-expo) both;
+}
+
+.animate-fade-up-1 {
+  animation: fade-up 0.75s var(--ease-out-expo) 0.12s both;
+}
+
+.animate-fade-up-2 {
+  animation: fade-up 0.75s var(--ease-out-expo) 0.24s both;
+}
+
+.animate-fade-up-3 {
+  animation: fade-up 0.75s var(--ease-out-expo) 0.36s both;
+}
+
+.animate-fade-up-4 {
+  animation: fade-up 0.75s var(--ease-out-expo) 0.5s both;
+}
+
+/* ============================================================
+   Energy grid background — شبكة خفيفة جداً
+   ============================================================ */
+.energy-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.energy-grid::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background-image: linear-gradient(to right,
+      rgba(15, 27, 45, 0.04) 1px,
+      transparent 1px),
+    linear-gradient(to bottom, rgba(15, 27, 45, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%,
+      #000 25%,
+      transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%,
+      #000 25%,
+      transparent 75%);
+}
+
+/* ============================================================
+   Pulse dot animation — للطاقة المتوهجة
+   ============================================================ */
+@keyframes pulseDot {
+
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.5);
+  }
+}
+
+/* دعم transform-origin داخل SVG */
+svg circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .tw-cursor {
+    animation: none;
+  }
+}
+/* ============================================================
+   Hero Image — Full Cover with Directional Fade
+   - الطرف الحاد دائماً بعيد عن النص
+   - الشفافية منخفضة من جهة النص
+   ============================================================ */
+
+.hero-image-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* القناع الأفقي: 
+   - في RTL (عربي): النص على اليمين → نُخفي جهة اليمين أكثر
+   - في LTR (إنجليزي): النص على اليسار → نُخفي جهة اليسار أكثر
+*/
+
+[dir="rtl"] .hero-image-mask {
+  -webkit-mask-image: linear-gradient(to left,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.35) 22%,
+      rgba(0, 0, 0, 0.75) 50%,
+      #000 78%,
+      #000 100%);
+  mask-image: linear-gradient(to left,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.35) 22%,
+      rgba(0, 0, 0, 0.75) 50%,
+      #000 78%,
+      #000 100%);
+}
+
+[dir="ltr"] .hero-image-mask {
+  -webkit-mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.35) 22%,
+      rgba(0, 0, 0, 0.75) 50%,
+      #000 78%,
+      #000 100%);
+  mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.35) 22%,
+      rgba(0, 0, 0, 0.75) 50%,
+      #000 78%,
+      #000 100%);
+}
+
+/* قناع رأسي إضافي لتلطيف الأعلى والأسفل */
+.hero-image-mask-v {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 8%,
+      #000 22%,
+      #000 82%,
+      rgba(0, 0, 0, 0.5) 94%,
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 8%,
+      #000 22%,
+      #000 82%,
+      rgba(0, 0, 0, 0.5) 94%,
+      transparent 100%);
+}
+.trust-marquee {
+  animation: trust-scroll 45s linear infinite;
+  width: max-content;
+  will-change: transform;
+}
+
+.trust-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes trust-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-marquee {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Markdown Content — Chat Widget
+   ============================================================ */
+.md-content {
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.md-content>*:first-child {
+  margin-top: 0;
+}
+
+.md-content>*:last-child {
+  margin-bottom: 0;
+}
+
+.md-content ul {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.md-content ul li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ff6b1a;
+}
+
+.md-content ol li::before {
+  display: none;
+}
+
+.md-content p+p {
+  margin-top: 0.5rem;
+}
+
+.md-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 12px;
+}
+
+.md-content th,
+.md-content td {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(15, 27, 45, 0.1);
+  text-align: start;
+}
+
+.md-content th {
+  background: rgba(15, 27, 45, 0.04);
+  font-weight: 700;
 }
