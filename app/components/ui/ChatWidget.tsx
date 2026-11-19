@@ -217,12 +217,33 @@ function useIsMobile(breakpoint = 768): boolean {
 /* ============================================================
    Speech Recognition
    ============================================================ */
+type SpeechRecognitionAlternativeLike = { transcript: string };
+type SpeechRecognitionResultLike = {
+  readonly 0: SpeechRecognitionAlternativeLike;
+};
+type SpeechRecognitionEventLike = {
+  results: ArrayLike<SpeechRecognitionResultLike>;
+};
+type SpeechRecognitionLike = {
+  continuous: boolean;
+  interimResults: boolean;
+  maxAlternatives: number;
+  lang: string;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onend: (() => void) | null;
+  onerror: ((event: { error?: string }) => void) | null;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+};
+type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
+
 function useSpeechRecognition(lang: Lang) {
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState("");
   const [supported, setSupported] = useState(false);
 
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const transcriptRef = useRef("");
   const shouldRestartRef = useRef(false);
   const finalResolveRef = useRef<((text: string) => void) | null>(null);
@@ -230,9 +251,12 @@ function useSpeechRecognition(lang: Lang) {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    const speechWindow = window as Window & {
+      SpeechRecognition?: SpeechRecognitionConstructor;
+      webkitSpeechRecognition?: SpeechRecognitionConstructor;
+    };
     const SR =
-      (window as any).SpeechRecognition ||
-      (window as any).webkitSpeechRecognition;
+      speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
 
     if (!SR) {
       setSupported(false);
@@ -248,7 +272,7 @@ function useSpeechRecognition(lang: Lang) {
     recognition.lang =
       lang === "ar" ? "ar-SA" : lang === "zh" ? "zh-CN" : "en-US";
 
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event: SpeechRecognitionEventLike) => {
       let full = "";
       for (let i = 0; i < event.results.length; i++) {
         full += event.results[i][0].transcript;
@@ -273,7 +297,7 @@ function useSpeechRecognition(lang: Lang) {
       }
     };
 
-    recognition.onerror = (e: any) => {
+    recognition.onerror = (e: { error?: string }) => {
       if (e?.error === "no-speech" || e?.error === "aborted") return;
       setIsListening(false);
       shouldRestartRef.current = false;
@@ -1698,8 +1722,12 @@ export default function ChatWidget() {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      const toSave = messages.map(({ isTyping, ...m }) => m);
-      localStorage.setItem(STORAGE_KEY_CHAT, JSON.stringify(toSave));
+      localStorage.setItem(
+        STORAGE_KEY_CHAT,
+        JSON.stringify(messages, (key, value) =>
+          key === "isTyping" ? undefined : value,
+        ),
+      );
     } catch {}
   }, [messages, hydrated]);
 
@@ -1719,7 +1747,6 @@ export default function ChatWidget() {
         scrollToBottom();
       }, 350);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   /* 9. Esc */
@@ -1743,7 +1770,6 @@ export default function ChatWidget() {
     const onResize = () => setTimeout(scrollToBottom, 100);
     window.visualViewport.addEventListener("resize", onResize);
     return () => window.visualViewport?.removeEventListener("resize", onResize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMobile, isOpen]);
 
   /* 11. transcript → input */
