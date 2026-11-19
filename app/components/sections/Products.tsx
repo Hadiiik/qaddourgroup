@@ -428,7 +428,7 @@ const PRODUCTS: Product[] = [
     name: "AIKO Neostar 685W",
     brand: "AIKO",
     category: "panels",
-    image: "/imgs/aiko_685.webp",
+    image: "/imgs/aiko_650.webp",
     shortDesc: {
       ar: "لوح شمسي N-Type ABC بقدرة أعلى",
       en: "Higher-power N-Type ABC solar panel",
@@ -481,7 +481,7 @@ const PRODUCTS: Product[] = [
     name: "AIKO Neostar 770W",
     brand: "AIKO",
     category: "panels",
-    image: "/imgs/aiko_770.webp",
+    image: "/imgs/aiko_650.webp",
     shortDesc: {
       ar: "لوح شمسي عالي القدرة للمشاريع",
       en: "High-power solar panel for projects",
@@ -534,7 +534,7 @@ const PRODUCTS: Product[] = [
     name: "AIKO Neostar 805W",
     brand: "AIKO",
     category: "panels",
-    image: "/imgs/aiko_805.webp",
+    image: "/imgs/aiko_650.webp",
     shortDesc: {
       ar: "لوح شمسي بأعلى قدرة في السلسلة",
       en: "Highest-power panel in the series",
@@ -800,7 +800,7 @@ const PRODUCTS: Product[] = [
     name: "Seraphim Sable 620W",
     brand: "Seraphim",
     category: "panels",
-    image: "/imgs/seraphim_620.webp",
+    image: "/imgs/seraphim_585.webp",
     shortDesc: {
       ar: "لوح شمسي N-Type TOPCon عالي الكفاءة",
       en: "High-efficiency N-Type TOPCon solar panel",
@@ -843,7 +843,7 @@ const PRODUCTS: Product[] = [
     name: "Seraphim Sable 710W",
     brand: "Seraphim",
     category: "panels",
-    image: "/imgs/seraphim_710.webp",
+    image: "/imgs/seraphim_585.webp",
     shortDesc: {
       ar: "لوح شمسي N-Type TOPCon للمشاريع الكبيرة",
       en: "N-Type TOPCon solar panel for large projects",
@@ -891,7 +891,7 @@ const PRODUCTS: Product[] = [
     name: "Seraphim Sable 720W",
     brand: "Seraphim",
     category: "panels",
-    image: "/imgs/seraphim_720.webp",
+    image: "/imgs/seraphim_585.webp",
     shortDesc: {
       ar: "لوح شمسي N-Type TOPCon بأعلى قدرة",
       en: "Highest-power N-Type TOPCon solar panel",
@@ -998,7 +998,7 @@ const PRODUCTS: Product[] = [
     name: "LONGi Hi-MO X10 650W",
     brand: "LONGi",
     category: "panels",
-    image: "/imgs/longi_650.webp",
+    image: "/imgs/longi_645.webp",
     shortDesc: {
       ar: "لوح شمسي HPBC 2.0 بأعلى قدرة في السلسلة",
       en: "HPBC 2.0 solar panel with the highest power in the series",
@@ -1047,10 +1047,10 @@ const PRODUCTS: Product[] = [
      ============================================================ */
   {
     id: "solenux-5k-1p",
-    name: "Solenux LHG5K",
+    name: "HADI ENERGY LHG5K",
     brand: "Solenux",
     category: "inverters",
-    image: "/imgs/solenux_5k.webp",
+    image: "/imgs/hadi_energy_inverter_6.webp",
     shortDesc: {
       ar: "إنفرتر هجين أحادي الفاز 5 كيلو واط",
       en: "Single-phase 5kW hybrid inverter",
@@ -1105,7 +1105,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "solenux-6k-1p",
-    name: "Solenux LHG6K",
+    name: "HADI ENERGY LHG6K",
     brand: "Solenux",
     category: "inverters",
     image: "/imgs/solenux_6k.webp",
@@ -1163,10 +1163,10 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "solenux-8k-1p",
-    name: "Solenux LHG8K",
+    name: "HADI ENERGY LHG8K",
     brand: "Solenux",
     category: "inverters",
-    image: "/imgs/solenux_8k.webp",
+    image: "/imgs/hadi_energy_inverter_2.webp",
     shortDesc: {
       ar: "إنفرتر هجين أحادي الفاز 8 كيلو واط",
       en: "Single-phase 8kW hybrid inverter",
@@ -1221,10 +1221,10 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "solenux-10k-3p",
-    name: "Solenux LHG10K",
+    name: "HADI ENERGY LHG10K",
     brand: "Solenux",
     category: "inverters",
-    image: "/imgs/solenux_10k.webp",
+    image: "/imgs/hadi_energy_inverter_3.webp",
     shortDesc: {
       ar: "إنفرتر هجين ثلاثي الفاز 10 كيلو واط",
       en: "Three-phase 10kW hybrid inverter",
@@ -1285,10 +1285,10 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "solenux-12k-3p",
-    name: "Solenux LHG12K",
+    name: "HADI ENERGY LHG12K",
     brand: "Solenux",
     category: "inverters",
-    image: "/imgs/solenux_12k.webp",
+    image: "/imgs/hadi_energy_inverter_2.webp",
     shortDesc: {
       ar: "إنفرتر هجين ثلاثي الفاز 12 كيلو واط",
       en: "Three-phase 12kW hybrid inverter",
@@ -1348,10 +1348,10 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "solenux-15k-3p",
-    name: "Solenux LHG15K",
+    name: "HADI ENERGY LHG15K",
     brand: "Solenux",
     category: "inverters",
-    image: "/imgs/solenux_15k.webp",
+    image: "/imgs/hadi_energy_inverter_5.webp",
     shortDesc: {
       ar: "إنفرتر هجين ثلاثي الفاز 15 كيلو واط",
       en: "Three-phase 15kW hybrid inverter",
@@ -1406,10 +1406,10 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "solenux-20k-3p",
-    name: "Solenux LHG20K",
+    name: "HADI ENERGY LHG20K",
     brand: "Solenux",
     category: "inverters",
-    image: "/imgs/solenux_20k.webp",
+    image: "/imgs/hadi_energy_inverter_4.webp",
     shortDesc: {
       ar: "إنفرتر هجين ثلاثي الفاز 20 كيلو واط",
       en: "Three-phase 20kW hybrid inverter",
@@ -1464,10 +1464,10 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "sinexcel-6k-1p",
-    name: "Sinexcel ISUNA 6KW",
+    name: "HADI ENERGY  6KW",
     brand: "Sinexcel",
     category: "inverters",
-    image: "/imgs/sinexcel_6k.webp",
+    image: "/imgs/hadi_energy_inverter_1.webp",
     shortDesc: {
       ar: "إنفرتر Off-grid أحادي الفاز 6 كيلو واط",
       en: "Single-phase 6kW off-grid inverter",
@@ -1518,10 +1518,10 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "sinexcel-12k-1p",
-    name: "Sinexcel ISUNA 12KW",
+    name: "HADI ENERGY  12KW",
     brand: "Sinexcel",
     category: "inverters",
-    image: "/imgs/sinexcel_12k.webp",
+    image: "/imgs/hadi_energy_inverter_2.webp",
     shortDesc: {
       ar: "إنفرتر Off-grid أحادي الفاز 12 كيلو واط",
       en: "Single-phase 12kW off-grid inverter",
@@ -1572,10 +1572,10 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "sinexcel-10k-3p",
-    name: "Sinexcel ISUNA 10KW",
+    name: "HADI ENERGY  10KW",
     brand: "Sinexcel",
     category: "inverters",
-    image: "/imgs/sinexcel_10k.webp",
+    image: "/imgs/hadi_energy_inverter_3.webp",
     shortDesc: {
       ar: "إنفرتر Off-grid ثلاثي الفاز 10 كيلو واط",
       en: "Three-phase 10kW off-grid inverter",
@@ -1632,10 +1632,10 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "sinexcel-20k-3p",
-    name: "Sinexcel ISUNA 20KW",
+    name: "HADI ENERGY  20KW",
     brand: "Sinexcel",
     category: "inverters",
-    image: "/imgs/sinexcel_20k.webp",
+    image: "/imgs/hadi_energy_inverter_4.webp",
     shortDesc: {
       ar: "إنفرتر Off-grid ثلاثي الفاز 20 كيلو واط",
       en: "Three-phase 20kW off-grid inverter",
