@@ -5,14 +5,16 @@ import WhyQaddour from "./components/sections/WhyQaddour";
 import Products from "./components/sections/Products";
 import Wholesale from "./components/sections/Wholesale";
 import HowWeWork from "./components/sections/HowWeWork";
+import { ArticlesSection } from "./components/sections/ArticlesSection";
 export default function Home() {
   return (
     <>
       <Hero />
       <TrustBar />
       <Products />
-      <WhyQaddour/>
-      <Wholesale/>
+      <ArticlesSection />
+      <WhyQaddour />
+      <Wholesale />
       {/* <HowWeWork/> */}
     </>
   );

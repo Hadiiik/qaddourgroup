@@ -33,7 +33,7 @@ export default function RootLayout({
         className={`${inter.variable} ${plexArabic.variable} antialiased bg-[#FAFAF7] text-[#0F1B2D]`}
       >
         {children}
-        <ChatWidget />
+        {/* <ChatWidget /> */}
       </body>
     </html>
   );
