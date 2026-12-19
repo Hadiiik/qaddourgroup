@@ -73,7 +73,7 @@ const COPY: Record<
       { label: "المنتجات", href: "#products" },
       { label: "B2B", href: "#wholesale" },
       { label: "من نحن", href: "#about" },
-      { label: "تواصل", href: "#contact" },
+      { label: "تواصل", href: "/about" },
     ],
   },
   en: {
@@ -99,7 +99,7 @@ const COPY: Record<
       { label: "Products", href: "#products" },
       { label: "B2B", href: "#wholesale" },
       { label: "About", href: "#about" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: "/about" },
     ],
   },
   zh: {
@@ -125,7 +125,7 @@ const COPY: Record<
       { label: "产品", href: "#products" },
       { label: "企业合作", href: "#wholesale" },
       { label: "关于我们", href: "#about" },
-      { label: "联系我们", href: "#contact" },
+      { label: "联系我们", href: "/about" },
     ],
   },
 };
@@ -631,7 +631,7 @@ export default function Hero() {
             </div>
 
             <motion.a
-              href="#contact"
+              href="/quote"
               className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF6B1A] text-white text-xs font-semibold tracking-wide shadow-[0_6px_20px_-8px_rgba(255,107,26,0.5)] hover:bg-[#E5570A] transition-colors duration-300"
               whileHover={hoverLift}
               whileTap={tapPress}
@@ -762,7 +762,7 @@ export default function Hero() {
                 </div>
 
                 <motion.a
-                  href="#contact"
+                  href="/about"
                   onClick={() => {
                     haptic(15);
                     setMenuOpen(false);
@@ -1170,7 +1170,7 @@ export default function Hero() {
 
           <div className="animate-fade-up-3 mt-auto lg:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
             <motion.a
-              href="#contact"
+              href="/about"
               onClick={() => haptic(15)}
               className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-[#FF6B1A] text-white font-semibold text-sm sm:text-base w-full sm:w-auto shadow-[0_10px_25px_-5px_rgba(255,107,26,0.35)]"
               whileHover={{
