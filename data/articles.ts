@@ -46,11 +46,13 @@ export const ARTICLES: Record<Lang, Article[]> = {
           content:
             "تابعوا موقعنا الإلكتروني. التفاصيل الفنية القادمة ستغير طريقة اختياركم.",
         },
-        {
-          type: "text",
-          content:
-            "الخلية التي تشتريها ليست الخلية التي تظنها. والسبب… تركيبة لا يذكرها الكتالوج.",
-        },
+      ],
+    },
+    {
+      id: "batteries-2",
+      category: "batteries",
+      hook: "الخلية التي تشتريها ليست الخلية التي تظنها. والسبب… تركيبة لا يذكرها الكتالوج.",
+      paragraphs: [
         {
           type: "text",
           content:
@@ -172,11 +174,13 @@ export const ARTICLES: Record<Lang, Article[]> = {
           content:
             "Follow our website. The technical details coming next will change the way you choose.",
         },
-        {
-          type: "text",
-          content:
-            "The cell you are buying is not the cell you think it is. And the reason… a composition the catalog does not mention.",
-        },
+      ],
+    },
+    {
+      id: "batteries-2",
+      category: "batteries",
+      hook: "The cell you are buying is not the cell you think it is. And the reason… a composition the catalog does not mention.",
+      paragraphs: [
         {
           type: "text",
           content:
@@ -296,11 +300,13 @@ export const ARTICLES: Record<Lang, Article[]> = {
           type: "text",
           content: "请关注我们的网站。接下来的技术细节将改变您的选择方式。",
         },
-        {
-          type: "text",
-          content:
-            "你买的电芯并不是你以为的那个电芯。原因……是目录中不会提到的化学配方。",
-        },
+      ],
+    },
+    {
+      id: "batteries-2",
+      category: "batteries",
+      hook: "你买的电芯并不是你以为的那个电芯。原因……是目录中不会提到的化学配方。",
+      paragraphs: [
         {
           type: "text",
           content:
