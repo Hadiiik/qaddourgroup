@@ -65,7 +65,11 @@ export const ARTICLES: Record<Lang, Article[]> = {
         },
         {
           type: "text",
-          content: "يتبع: المقاومة الفعلية للخلايا.",
+          content: "يتبع.",
+        },
+        {
+          type: "text",
+          content: ": المقاومة الفعلية للخلايا",
         },
         {
           type: "text",
