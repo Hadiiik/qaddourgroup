@@ -46,6 +46,49 @@ export const ARTICLES: Record<Lang, Article[]> = {
           content:
             "تابعوا موقعنا الإلكتروني. التفاصيل الفنية القادمة ستغير طريقة اختياركم.",
         },
+        {
+          type: "text",
+          content:
+            "الخلية التي تشتريها ليست الخلية التي تظنها. والسبب… تركيبة لا يذكرها الكتالوج.",
+        },
+        {
+          type: "text",
+          content:
+            "الخلية بالنسبة للتركيب الكيميائي الخاص بخلايا فوسفات الحديد (LiFePO4) ليست سواء بين الشركات المصنعة. لكل شركة أسرارها في التركيبة الكيميائية الخاصة بها. لكن هناك شركات معروفة دولياً من ناحية تصنيف براءة الاختراع، وغير معروفة بالقدر نفسه في التصنيع التجاري.",
+        },
+        {
+          type: "text",
+          content:
+            "تُبقي بعض الشركات الحائزة على براءة الاختراع، على مواقعها، نقاطاً وتركيبات كيميائية منشورة بمعلومات قليلة، وربما نادرة، فيما يخص التفصيل الأولي من ناحية الفاعلية والعمر الافتراضي للخلايا.",
+        },
+        {
+          type: "text",
+          content: "يتبع: المقاومة الفعلية للخلايا.",
+        },
+        {
+          type: "text",
+          content:
+            "لا تستطيع أي شركة من الشركات الكبرى أن تعطيك بدقة وشرحاً تفصيلياً لمقاومة الخلايا إلا ضمن سعات متقاربة جداً. والمقاومة تلعب دوراً كبيراً أثناء التصنيع والتشغيل والعمر الافتراضي لدورة الخلية. بمعنى أصح: المقاومة غير ثابتة من وقت التصنيع، مروراً بدورات الشحن والتفريغ.",
+        },
+        {
+          type: "text",
+          content: "يتبع.",
+        },
+        {
+          type: "text",
+          content:
+            "المقاومة الأومية أمر حساس وخطير ومفصلي، مرتبط جزئياً بالنهج الكيميائي وسلوك الخلية أثناء عمليات الشحن والتفريغ، ويتعلق بدرجات الحرارة. وهي أيضاً عامل مؤثر في الوضع الكيميائي عند درجات التشغيل المنخفضة والعالية والقصوى.",
+        },
+        {
+          type: "text",
+          content:
+            "في النتيجة، ظروف التشغيل تجعلنا نهتم بالتركيبة الكيميائية، والمقاومة الأومية، ودرجة الحرارة. فلا بد أن تتوفر في الخلية جميع المعلومات المذكورة سابقاً من أجل التصنيف، وزيادة القدرة، والعمر الافتراضي.",
+        },
+        {
+          type: "text",
+          content:
+            "الغرض واضح: أن تعرف أن الاسم وحده لا يكفي، وأن الخلية تُقرأ بتركيبها الكيميائي، ومقاومتها الأومية، وسلوكها الحراري، لا بغلافها فقط.",
+        },
       ],
     },
     {
@@ -129,6 +172,49 @@ export const ARTICLES: Record<Lang, Article[]> = {
           content:
             "Follow our website. The technical details coming next will change the way you choose.",
         },
+        {
+          type: "text",
+          content:
+            "The cell you are buying is not the cell you think it is. And the reason… a composition the catalog does not mention.",
+        },
+        {
+          type: "text",
+          content:
+            "For lithium iron phosphate (LiFePO4) cells, the chemical composition is not the same across manufacturers. Every company has its own secrets in its chemical composition. However, some companies are internationally known in terms of patent classification, yet not equally known in commercial manufacturing.",
+        },
+        {
+          type: "text",
+          content:
+            "Some patent-holding companies keep on their websites published chemical points and compositions with little, and perhaps rare, information regarding the initial breakdown of cell efficiency and lifespan.",
+        },
+        {
+          type: "text",
+          content: "Next: the actual resistance of cells.",
+        },
+        {
+          type: "text",
+          content:
+            "No major company can give you a precise and detailed explanation of cell resistance except within very close capacities. Resistance plays a major role during manufacturing, operation, and the lifespan of the cell cycle. Put more simply: resistance is not constant from the time of manufacturing, through charge and discharge cycles.",
+        },
+        {
+          type: "text",
+          content: "To be continued.",
+        },
+        {
+          type: "text",
+          content:
+            "Ohmic resistance is a sensitive, critical, and pivotal matter, partially linked to the chemical approach and the cell's behavior during charging and discharging, and related to temperature. It is also an influencing factor in the chemical state at low, high, and extreme operating temperatures.",
+        },
+        {
+          type: "text",
+          content:
+            "As a result, operating conditions make us pay attention to chemical composition, ohmic resistance, and temperature. All the previously mentioned information must be available in the cell for classification, capacity increase, and lifespan.",
+        },
+        {
+          type: "text",
+          content:
+            "The purpose is clear: to know that the name alone is not enough, and that a cell is read through its chemical composition, ohmic resistance, and thermal behavior—not just its casing.",
+        },
       ],
     },
     {
@@ -209,6 +295,49 @@ export const ARTICLES: Record<Lang, Article[]> = {
         {
           type: "text",
           content: "请关注我们的网站。接下来的技术细节将改变您的选择方式。",
+        },
+        {
+          type: "text",
+          content:
+            "你买的电芯并不是你以为的那个电芯。原因……是目录中不会提到的化学配方。",
+        },
+        {
+          type: "text",
+          content:
+            "对于磷酸铁锂（LiFePO4）电芯而言，各制造商的化学组成并不相同。每家公司都有自己化学配方的秘密。然而，有些公司在专利分类方面国际知名，但在商业制造方面却并非同样知名。",
+        },
+        {
+          type: "text",
+          content:
+            "一些持有专利的公司在其网站上保留着已公布的化学要点和配方，但关于电芯效率和寿命的初步细分信息却很少，甚至可能极为罕见。",
+        },
+        {
+          type: "text",
+          content: "接下来：电芯的实际电阻。",
+        },
+        {
+          type: "text",
+          content:
+            "没有任何一家大公司能够精确而详细地说明电芯电阻，除非是在非常接近的容量范围内。电阻在制造、运行以及电芯循环寿命中起着重要作用。更准确地说：电阻从制造之时起，经过充放电循环，并不是恒定的。",
+        },
+        {
+          type: "text",
+          content: "待续。",
+        },
+        {
+          type: "text",
+          content:
+            "欧姆电阻是一个敏感、关键且具有决定性的问题，部分与化学路线以及电芯在充放电过程中的行为相关，并与温度有关。它也是在低温、高温和极限运行温度下影响化学状态的因素。",
+        },
+        {
+          type: "text",
+          content:
+            "因此，运行条件使我们关注化学组成、欧姆电阻和温度。为了分级、提升容量和延长寿命，电芯必须具备上述所有信息。",
+        },
+        {
+          type: "text",
+          content:
+            "目的很明确：要知道仅凭名字是不够的，电芯要通过其化学组成、欧姆电阻和热行为来解读，而不仅仅是外壳。",
         },
       ],
     },
