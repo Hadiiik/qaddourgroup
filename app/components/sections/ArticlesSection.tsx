@@ -27,7 +27,7 @@ const COPY: Record<
     lead: string;
     open: string;
     close: string;
-    back: string;
+    share: string;
     categories: Record<CategoryId | "all", string>;
     empty: string;
   }
@@ -38,7 +38,7 @@ const COPY: Record<
     lead: "أفكار مركّزة حول المحوّلات، الألواح، والبطاريات — بلغة تفهمها، وقرارات تستحقها.",
     open: "افتح المقال",
     close: "إغلاق",
-    back: "رجوع",
+    share: "مشاركة",
     empty: "لا توجد مقالات في هذه الفئة بعد.",
     categories: {
       all: "الكل",
@@ -53,7 +53,7 @@ const COPY: Record<
     lead: "Focused insights on inverters, panels, and batteries — in a language you understand, for decisions that matter.",
     open: "Open article",
     close: "Close",
-    back: "Back",
+    share: "Share",
     empty: "No articles in this category yet.",
     categories: {
       all: "All",
@@ -68,7 +68,7 @@ const COPY: Record<
     lead: "关于逆变器、太阳能板和电池的深度洞察——用你听得懂的语言，为重要的决定而写。",
     open: "打开文章",
     close: "关闭",
-    back: "返回",
+    share: "分享",
     empty: "此分类下暂无文章。",
     categories: {
       all: "全部",
@@ -200,6 +200,42 @@ function ArticleOverlay({
   const copy = COPY[lang];
   const closeRef = useRef<HTMLButtonElement>(null);
 
+  const shareArticle = async () => {
+    const url = new URL(
+      `/articles/${encodeURIComponent(article.id)}`,
+      window.location.origin,
+    ).toString();
+    const articleText = article.paragraphs
+      .map((paragraph) =>
+        Array.isArray(paragraph.content)
+          ? paragraph.content.join("\n")
+          : paragraph.content,
+      )
+      .join("\n\n");
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: article.hook,
+          text: articleText,
+          url,
+        });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError")
+          return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(
+        `${article.hook}\n\n${articleText}\n\n${url}`,
+      );
+    } catch {
+      // Sharing and clipboard access may be unavailable in the current browser.
+    }
+  };
+
   useEffect(() => {
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -238,7 +274,7 @@ function ArticleOverlay({
         <div className="flex items-center justify-between gap-4 mb-10">
           <button
             type="button"
-            onClick={onClose}
+            onClick={shareArticle}
             className="inline-flex items-center gap-2 text-sm font-medium text-[#0F1B2D] hover:text-[#FF6B1A] transition-colors duration-200"
           >
             <svg
@@ -247,17 +283,16 @@ function ArticleOverlay({
               viewBox="0 0 16 16"
               fill="none"
               aria-hidden="true"
-              className="rtl:rotate-180"
             >
               <path
-                d="M10 3L5 8l5 5"
+                d="M10.5 5.5 5.5 8l5 2.5M13 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM7 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm6 4a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-            {copy.back}
+            {copy.share}
           </button>
 
           <button

@@ -14,8 +14,7 @@ function isLang(v: unknown): v is Lang {
 }
 
 /**
- * يقرأ اللغة من localStorage — للعميل فقط.
- * لا يُستدعى أثناء SSR.
+ * يقرأ اللغة من localStorage (تفضيل المستخدم).
  */
 function readStoredLang(): Lang | null {
   if (typeof window === "undefined") return null;
@@ -28,38 +27,69 @@ function readStoredLang(): Lang | null {
 }
 
 /**
- * يطبّق اللغة على <html> (dir + lang).
+ * يكتشف اللغة من لغة الجهاز/المتصفح.
+ * navigator.languages أولاً (قائمة التفضيلات) ثم navigator.language.
  */
+function detectBrowserLang(): Lang {
+  if (typeof navigator === "undefined") return DEFAULT_LANG;
+
+  const candidates: string[] = [];
+  if (Array.isArray(navigator.languages)) {
+    candidates.push(...navigator.languages);
+  }
+  if (navigator.language) candidates.push(navigator.language);
+
+  for (const raw of candidates) {
+    const code = raw.toLowerCase();
+    if (code.startsWith("ar")) return "ar";
+    if (code.startsWith("zh")) return "zh";
+    if (code.startsWith("en")) return "en";
+  }
+  return DEFAULT_LANG;
+}
+
+/**
+ * اللغة المفضّلة:
+ * 1) localStorage (تفضيل المستخدم الصريح)
+ * 2) navigator.languages / navigator.language (لغة الجهاز)
+ * 3) "ar" (الافتراضي)
+ */
+function detectLang(): Lang {
+  return readStoredLang() ?? detectBrowserLang();
+}
+
 function applyLangToHtml(lang: Lang) {
   if (typeof document === "undefined") return;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.documentElement.lang = lang;
 }
 
-/**
- * Hook اللغة — يبدأ دائماً بـ "ar" على الخادم والعميل (لتجنب Hydration mismatch)،
- * ثم يقرأ localStorage بعد التركيب ويحدّث الحالة إن لزم.
- * يستمع لحدث qaddour-lang-change لتحديث فوري عبر كل المكوّنات.
- */
+function extractLangFromDetail(detail: unknown): Lang | null {
+  if (typeof detail === "string" && isLang(detail)) return detail;
+  if (detail && typeof detail === "object" && "lang" in detail) {
+    const maybe = (detail as { lang?: unknown }).lang;
+    if (isLang(maybe)) return maybe;
+  }
+  return null;
+}
+
 export function useLang(): Lang {
-  // ⚠️ القيمة الأولية ثابتة = "ar" — لا تقرأ localStorage هنا
+  // ⚠️ القيمة الأولية = "ar" دائماً (Hydration-safe)
   const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
 
-  // بعد التركيب: اقرأ localStorage وطبّق اللغة
+  // بعد التركيب: اكتشف اللغة وطبّق
   useEffect(() => {
-    const stored = readStoredLang();
-    if (stored && stored !== lang) {
-      setLangState(stored);
-    }
-    applyLangToHtml(stored ?? lang);
+    const detected = detectLang();
+    if (detected !== lang) setLangState(detected);
+    applyLangToHtml(detected);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // استمع لتغييرات اللغة من أي مكوّن آخر
   useEffect(() => {
     const handler = (e: Event) => {
-      const next = (e as CustomEvent<Lang>).detail;
-      if (isLang(next)) {
+      const next = extractLangFromDetail((e as CustomEvent).detail);
+      if (next) {
         setLangState(next);
         applyLangToHtml(next);
       }
@@ -71,10 +101,6 @@ export function useLang(): Lang {
   return lang;
 }
 
-/**
- * تبديل اللغة — يحدّث localStorage + يطلق الحدث + يطبّق على <html>.
- * كل المكوّنات التي تستخدم useLang ستتحدّث فوراً.
- */
 export function setLang(next: Lang) {
   if (!isLang(next)) return;
   if (typeof window === "undefined") return;
@@ -82,7 +108,7 @@ export function setLang(next: Lang) {
   try {
     window.localStorage.setItem(STORAGE_KEY, next);
   } catch {
-    // تجاهل أخطاء التخزين (وضع خاص، حصة ممتلئة…)
+    // تجاهل
   }
 
   applyLangToHtml(next);
